@@ -20,7 +20,6 @@
 @font-face{font-family:Caslon;font-weight:700;font-display:swap;src:url(fonts/libre-caslon-text-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:Courier;font-weight:400;font-display:swap;src:url(fonts/courier-prime-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Courier;font-weight:700;font-display:swap;src:url(fonts/courier-prime-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"B Nazanin";font-weight:400;font-display:swap;src:url(fonts/b-nazanin.woff2) format("woff2")}
 :root{--bg:#fbfaf6;--ink:#141414;--grey:#77736b;--rule:#e2ded5;--red:#c8361d}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -32,7 +31,6 @@ img{display:block;width:100%;height:auto;background:#eeeae2}
 .mono{font:400 14px/1.45 Courier,"Courier New",monospace}
 .grey{color:var(--grey)}
 .num{font:400 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-.fa{font-family:"B Nazanin",Tahoma,sans-serif;font-weight:400;font-size:1.15em}
 
 /* top line */
 .top{display:flex;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule)}
@@ -46,19 +44,15 @@ img{display:block;width:100%;height:auto;background:#eeeae2}
 .intro p.slug{font-size:15px}
 
 /* the index */
-.index{border-top:1px solid var(--ink);margin:0 0 clamp(64px,10vw,120px);padding:0;list-style:none;max-width:1040px}
+.index{border-top:1px solid var(--ink);margin:0 0 clamp(80px,12vw,140px);padding:0;list-style:none;max-width:1040px}
 .index li{border-bottom:1px solid var(--rule)}
-.index a{display:grid;grid-template-columns:2.2em 1fr auto;gap:12px;padding:11px 0;text-decoration:none;align-items:baseline}
-.index a:hover{color:var(--red)}
 .index b{font-weight:700;font-size:15px;text-transform:uppercase}
 .index .what{text-align:right}
-@media (max-width:560px){.index a{grid-template-columns:2em 1fr}.index .what{grid-column:2;text-align:left;margin-top:-6px}}
 
 /* projects */
 .proj{max-width:1040px;margin:0 0 clamp(80px,12vw,150px);scroll-margin-top:16px}
 .proj h2{font-weight:400;font-size:clamp(30px,4.4vw,44px);line-height:1.1;margin:6px 0 6px}
-.proj h2 .fa{font-size:.6em;color:var(--grey);margin-left:.4em;vertical-align:.15em}
-.proj .role{margin:0 0 22px}
+
 .proj .col p{margin:0 0 1em}
 .figs{display:grid;gap:clamp(12px,2vw,20px);margin-top:28px}
 .figs.two{grid-template-columns:1fr 1fr}
@@ -70,6 +64,19 @@ ul.plain{list-style:none;margin:0;padding:0}
 ul.plain li{padding:9px 0;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px}
 ul.plain li:first-child{border-top:1px solid var(--rule)}
 ul.plain li span:last-child{color:var(--grey);text-align:right}
+
+/* projects: each row opens its project underneath */
+.ph{font:700 15px/1.4 Courier,"Courier New",monospace;text-transform:uppercase;margin:0 0 10px;max-width:1040px}
+.index details>summary{display:grid;grid-template-columns:2.2em 1fr auto 1.4em;gap:12px;padding:11px 0;align-items:baseline;cursor:pointer;list-style:none}
+.index details>summary::-webkit-details-marker{display:none}
+.index details>summary:hover{color:var(--red)}
+.index .plus::before{content:"+";font:400 18px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--grey)}
+.index details[open] .plus::before{content:"−"}
+.index details[open]>summary b{color:var(--red)}
+.index .body{font:400 18px/1.6 Caslon,Georgia,"Times New Roman",serif;padding:6px 0 44px}
+.index .body .mono{font:400 14px/1.45 Courier,"Courier New",monospace}
+.index .body .role{margin:0 0 18px}
+@media (max-width:560px){.index details>summary{grid-template-columns:2em 1fr 1.2em}.index .what{grid-column:2;text-align:left;margin-top:-6px}.index .plus{grid-column:3;grid-row:1}}
 
 /* contact */
 .contact{max-width:1040px;border-top:1px solid var(--ink);padding:clamp(40px,6vw,64px) 0 clamp(60px,9vw,110px)}
@@ -83,7 +90,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
 <body>
 
 <div class="top mono">
-  <a href="#">Amirreza Vahidzadeh <span class="fa" lang="fa" dir="rtl">امیررضا وحیدزاده</span></a>
+  <a href="#">Amirreza Vahidzadeh</a>
   <span class="grey">Tehran <span id="clock"></span></span>
 </div>
 
@@ -91,21 +98,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
   <section class="intro col">
     <p class="slug">Int. A studio in Tehran. Day.</p>
     <p>Hi, I’m Amirreza. I’m a writer and director from Tehran. I studied cinema at the Art University of Tehran, I write for film and series, and most days now I work with AI, for video and for games.</p>
-    <p>A few things I’ve made are below. If you want to make something together, <a href="#contact">write to me</a>.</p>
+    <p>My projects are below; open one to see it. If you want to make something together, <a href="#contact">write to me</a>.</p>
   </section>
 
-  <ol class="index mono" aria-label="Index">
-    <li><a href="#prompt-bazar"><span class="grey num">1.</span><b>Prompt Bazar</b><span class="what grey">AI product, design and build</span></a></li>
-    <li><a href="#siavash"><span class="grey num">2.</span><b>Siavash</b><span class="what grey">Game, chapter one</span></a></li>
-    <li><a href="#sifted"><span class="grey num">3.</span><b>Sifted</b><span class="what grey">Web app, with Fateme Mohsenzadeh</span></a></li>
-    <li><a href="#friendfit"><span class="grey num">4.</span><b>FriendFit</b><span class="what grey">Android app, with Afsaneh Zarghamnia</span></a></li>
-    <li><a href="#film"><span class="grey num">5.</span><b>Writing and directing</b><span class="what grey">Film, series, music videos</span></a></li>
-    <li><a href="#neon"><span class="grey num">6.</span><b>The Neon City</b><span class="what grey">Side project, the loud version of this site</span></a></li>
-  </ol>
-
-  <article class="proj" id="prompt-bazar">
-    <p class="grey num">1.</p>
-    <h2>Prompt Bazar <span class="fa" lang="fa" dir="rtl">بازار پرامپت</span></h2>
+  <section aria-labelledby="p-h">
+  <h2 class="ph" id="p-h">Projects</h2>
+  <ol class="index mono">
+    <li id="prompt-bazar"><details>
+      <summary><span class="grey num">1.</span><b>Prompt Bazar</b><span class="what grey">AI product, design and build</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="body">
     <p class="role mono grey">Concept, UX/UI direction, development with AI</p>
     <div class="col">
       <p>A workspace for AI filmmakers to find, understand and reuse prompts, tools and workflows. You can search prompts by model, genre and visual style, take one apart in the Prompt Scholar to see how it’s built, keep references in projects, and plan scripts and shots in Director Mode.</p>
@@ -119,11 +120,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
       <figure><img src="img/pb-comfy.webp" alt="Comfy Library, the ComfyUI workflow directory in Prompt Bazar" width="1348" height="926" loading="lazy" decoding="async"><figcaption class="mono grey">Comfy Library, ComfyUI workflows</figcaption></figure>
     </div>
     <p class="note mono grey">Screenshots from a local preview of the current interface.</p>
-  </article>
-
-  <article class="proj" id="siavash">
-    <p class="grey num">2.</p>
-    <h2>Siavash <span class="fa" lang="fa" dir="rtl">سیاوش</span></h2>
+      </div>
+    </details></li>
+    <li id="siavash"><details>
+      <summary><span class="grey num">2.</span><b>Siavash</b><span class="what grey">Game, chapter one</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="body">
     <p class="role mono grey">Game, in the browser, English and Persian. Chapter one is done.</p>
     <div class="col">
       <p>A page of the Shahnameh that comes alive. You play young Siavash: stalk game across the page, read the wind, and face the beasts of the old stories. You can switch the whole painting between four looks, including one after Kiarostami.</p>
@@ -137,11 +138,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
       <figure><img src="img/sia-boss.webp" alt="Azhdaha, the serpent of the falls, rearing over Siavash" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="mono grey">Azhdaha, the serpent of the falls</figcaption></figure>
       <figure><img src="img/sia-merchant.webp" alt="The merchant of Zabol’s stall, with crafted goods for trade" width="1600" height="900" loading="lazy" decoding="async"><figcaption class="mono grey">The merchant of Zabol</figcaption></figure>
     </div>
-  </article>
-
-  <article class="proj" id="sifted">
-    <p class="grey num">3.</p>
-    <h2>Sifted</h2>
+      </div>
+    </details></li>
+    <li id="sifted"><details>
+      <summary><span class="grey num">3.</span><b>Sifted</b><span class="what grey">Web app, with Fateme Mohsenzadeh</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="body">
     <p class="role mono grey">Web app, English and Persian. Made with Fateme Mohsenzadeh.</p>
     <div class="col">
       <p>A studio for finding your face powder shade. Pick your skin tone, or let it read the tone from a selfie, and it finds the closest shade. Then you brush the powder onto a photoreal face, in 2D or in 3D, or onto your own photo. <a href="sifted/">Try it</a>.</p>
@@ -150,11 +151,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
       <figure><a href="sifted/" aria-label="Open Sifted"><img style="outline:1px solid var(--rule);outline-offset:-1px" src="sifted/og.jpg" alt="The Sifted start page: the name in a fashion serif, and three steps: your skin, your shade, try it on" width="1200" height="630" loading="lazy" decoding="async"></a><figcaption class="mono grey">The start page. Three steps.</figcaption></figure>
       <figure><img src="sifted/portrait.webp" alt="The photoreal 3D face that the powder is brushed onto" width="980" height="1250" loading="lazy" decoding="async" style="max-height:330px;width:auto;margin:0 auto;background:none"><figcaption class="mono grey">The face you try it on, in 3D</figcaption></figure>
     </div>
-  </article>
-
-  <article class="proj" id="friendfit">
-    <p class="grey num">4.</p>
-    <h2>FriendFit</h2>
+      </div>
+    </details></li>
+    <li id="friendfit"><details>
+      <summary><span class="grey num">4.</span><b>FriendFit</b><span class="what grey">Android app, with Afsaneh Zarghamnia</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="body">
     <p class="role mono grey">Android app, free. Made with Afsaneh Zarghamnia.</p>
     <div class="col">
       <p>Duolingo for exercise, made for two. You track your runs with GPS, keep a streak going with your partner or your friends, earn XP in weekly leagues, and nudge each other when someone skips. <a href="friendfit/">See it and download it</a>.</p>
@@ -166,11 +167,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
       <figure><img src="img/friendfit-track.webp" alt="A run tracked with GPS around Mellat Park in Tehran, with splits per kilometre" width="1200" height="750" loading="lazy" decoding="async"><figcaption class="mono grey">A sunset loop in Mellat Park, with splits</figcaption></figure>
       <figure><img src="img/friendfit-partners.webp" alt="The partners screen: nudge buttons, the crew’s activity and a partner’s weekly plan" width="1200" height="750" loading="lazy" decoding="async"><figcaption class="mono grey">Your partner’s plan, and the nudge button</figcaption></figure>
     </div>
-  </article>
-
-  <article class="proj" id="film">
-    <p class="grey num">5.</p>
-    <h2>Writing and directing</h2>
+      </div>
+    </details></li>
+    <li id="film"><details>
+      <summary><span class="grey num">5.</span><b>Writing and directing</b><span class="what grey">Film, series, music videos</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="body">
     <p class="role mono grey">Film, series, short films, music videos</p>
     <div class="col">
       <p>I write mostly for film and series. I’ve written on Mohammad Davoodi’s projects and on Lahze Studio’s, and I’ve made short films and music videos of my own.</p>
@@ -181,17 +182,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
         <li><span>B.A. in Cinema</span><span>Art University of Tehran</span></li>
       </ul>
     </div>
-  </article>
-
-  <article class="proj" id="neon">
-    <p class="grey num">6.</p>
-    <h2>The Neon City</h2>
+      </div>
+    </details></li>
+    <li id="neon"><details>
+      <summary><span class="grey num">6.</span><b>The Neon City</b><span class="what grey">Side project, the loud version of this site</span><span class="plus" aria-hidden="true"></span></summary>
+      <div class="body">
     <p class="role mono grey">Web, 3D, sound</p>
     <div class="col">
       <p>The other version of this site: a corridor through a neon Tehran with Persian carpets on the floor, lanterns under the arches and music that’s made live in your browser. Same person, more noise. <a href="neon/">Walk through it</a>.</p>
     </div>
     <div class="figs"><figure><a href="neon/" aria-label="Open The Neon City"><img src="img/og.jpg" alt="The Neon City: Amirreza’s name in neon over a synthwave Tehran" width="1200" height="630" loading="lazy" decoding="async"></a></figure></div>
-  </article>
+      </div>
+    </details></li>
+  </ol>
+  </section>
 </main>
 
 <section class="contact" id="contact" aria-labelledby="c-h">
@@ -212,6 +216,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
   const c = document.getElementById('clock');
   const tick = () => { try { c.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit' }).format(new Date()); } catch (e) { } };
   tick(); setInterval(tick, 20000);
+  const openHash = () => { const li = location.hash && document.getElementById(location.hash.slice(1)); const d = li && li.querySelector('details'); if (d) { d.open = true; li.scrollIntoView(); } };
+  addEventListener('hashchange', openHash); openHash();
   const b = document.getElementById('copy'), mail = 'vahidstudioaccdontuse@gmail.com';
   b.addEventListener('click', async () => {
     let ok = false;
